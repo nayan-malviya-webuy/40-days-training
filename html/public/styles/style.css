@@ -1275,3 +1275,10 @@ body:has(.cx-left-sidebar.open)::before {
 
 /* ############################ */
 
+
+
+
+
+.cx-cat-page-banner {
+    height: 300px;
+}

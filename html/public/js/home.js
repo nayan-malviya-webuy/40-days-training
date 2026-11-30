@@ -80,7 +80,7 @@ export async function fetchAndRender(contId, url) {
 
 
 export async function fetchAndRenderCats(contId, endopoint='products?limit=19&select=category,thumbnail') {
-    console.log(endopoint)
+    // console.log(endopoint)
     const container = document.getElementById(contId);
     if (!container) return console.error(`Container "${contId}" not found!`);
     

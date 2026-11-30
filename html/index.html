@@ -14,13 +14,6 @@
 
 <body>
 
-    
-
-    <span id="header-container">
-
-    </span>
-    
-
     <!-- this is the main section -->
     <main class="cx-home-main-container">
 
@@ -221,31 +214,30 @@
     </main>
 
 
-    <footer class="cx-main-footer" id="footer-container"></footer>
+
 
 
 
     <script type="module">
         import { loadComponent, initHeader } from "./public/js/main.js";
         import { initSearch } from "./public/js/search.js";
-        import { fetchAndRender } from "./public/js/home.js";
+        import { fetchAndRender } from "./public/js/utils.js";
         import { initAuth } from "./public/js/auth.js";
+        import { injectHeader, injectFooter } from "./public/js/utils.js";
 
 
-        Promise.all([
-            loadComponent("header-container", "components/header.html"),
-            loadComponent("footer-container", "components/footer.html")
-        ]).then(() => {
-            initHeader();
-            initAuth()
-            const searchInput = document.getElementById("cx-middle-search-bar");
+        injectHeader();
+        injectFooter();
+        initHeader();
+        initAuth()
+        const searchInput = document.getElementById("cx-middle-search-bar");
 
-            searchInput.addEventListener("keyup", (e) => {
-                if (e.keyCode === 13) {
-                    window.location.href = '/html/search.html?q=' + searchInput.value
-                }
-            })
-        });
+        searchInput.addEventListener("keyup", (e) => {
+            if (e.keyCode === 13) {
+                window.location.href = '/html/search.html?q=' + searchInput.value
+            }
+        })
+
 
         fetchAndRender("cx-recommended-boxid", "products?limit=7&skip=0");
         fetchAndRender("hot-product-boxid", "products?limit=4&skip=10");
