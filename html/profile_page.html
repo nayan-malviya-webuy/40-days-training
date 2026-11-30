@@ -13,7 +13,7 @@
 
 <body>
 
-    <header id="header-container"></header>
+
 
 
     <main>
@@ -173,17 +173,25 @@
         </div>
     </main>
 
-    <footer class="cx-main-footer" id="footer-container"></footer>
 
 
 
     <script type="module">
         import { loadComponent, initHeader } from "./public/js/main.js";
+        import { injectHeader, injectFooter } from "./public/js/utils.js";
 
-        Promise.all([
-            loadComponent("header-container", "components/header.html"),
-            loadComponent("footer-container", "components/footer.html")
-        ]).then(initHeader);
+
+        injectHeader();
+        injectFooter();
+        initHeader();
+        initAuth()
+        const searchInput = document.getElementById("cx-middle-search-bar");
+
+        searchInput.addEventListener("keyup", (e) => {
+            if (e.keyCode === 13) {
+                window.location.href = '/html/search.html?q=' + searchInput.value
+            }
+        })
     </script>
 </body>
 
