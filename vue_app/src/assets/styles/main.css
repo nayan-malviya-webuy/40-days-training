@@ -25,4 +25,10 @@
     * {
         box-sizing: border-box;
     }
+
+    .cx-container{
+        margin: 40px 75px;
+        min-height: 260px;
+    }
+
 }
