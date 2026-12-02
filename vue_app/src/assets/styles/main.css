@@ -1,0 +1,28 @@
+
+/* Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+/* Tailwind CSS */
+@import "tailwindcss";
+
+/* Design Tokens */
+@import "./tokens.css";
+
+/* Global Base Styles */
+@layer base {
+
+    body {
+        font-family: var(--font-primary);
+        background-color: var(--color-background);
+        color: var(--color-body);
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+        font-family: var(--font-heading);
+        color: var(--color-heading);
+    }
+
+    * {
+        box-sizing: border-box;
+    }
+}

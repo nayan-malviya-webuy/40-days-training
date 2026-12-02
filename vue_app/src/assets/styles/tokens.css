@@ -1,0 +1,52 @@
+
+@theme {
+
+    /* BRAND COLORS */
+    --color-primary: #e20a03;
+    --color-primary-hover: #c90802;
+    --color-secondary: #222222;
+    --color-accent: #ffcc00;
+
+    /* BACKGROUND COLORS */
+    --color-background: #f9f9f9;
+    --color-surface: #ffffff;
+    --color-surface-secondary: #f1f1f1;
+
+    /* TEXT COLORS */
+    --color-heading: #171717;
+    --color-body: #444444;
+    --color-muted: #888888;
+    --color-inverse: #ffffff;
+
+    /* BORDER COLORS */
+    --color-border: #e5e5e5;
+
+    /* FONT FAMILY */
+    --font-primary: "Poppins", sans-serif;
+    --font-heading: "Poppins", sans-serif;
+
+    /* FONT SIZES */
+    --text-xs: 0.75rem;
+    --text-sm: 0.875rem;
+    --text-base: 1rem;
+    --text-lg: 1.125rem;
+    --text-xl: 1.25rem;
+    --text-2xl: 1.5rem;
+    --text-3xl: 1.875rem;
+    --text-display: 2.5rem;
+
+    /* FONT WEIGHTS */
+    --font-weight-regular: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+
+    /* BORDER RADIUS */
+    --radius-card: 20px;
+    --radius-button: 8px;
+    --radius-modal: 16px;
+
+    /* SHADOWS */
+    --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.05);
+    --shadow-dropdown: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
