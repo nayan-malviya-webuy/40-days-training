@@ -2,7 +2,7 @@ import { defineStore } from "pinia";
 
 export const useComponentController = defineStore('app', {
     state: () =>  ({
-        isSidebarOpen: true,
+        isSidebarOpen: false,
         activeAuthModal: false
     }),
 
