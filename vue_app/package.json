@@ -12,6 +12,7 @@
     "@fortawesome/fontawesome-free": "^7.3.1",
     "@fortawesome/vue-fontawesome": "^3.3.3",
     "@tailwindcss/vite": "^4.3.5",
+    "@vueuse/core": "^15.1.0",
     "pinia": "^4.1.0",
     "tailwindcss": "^4.3.5",
     "vue": "rc",

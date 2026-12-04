@@ -1,33 +1,19 @@
 
 <script setup>
-import { ref, onMounted, onUnmounted } from "vue";
+import { ref} from "vue";
+import { useOnline } from '@vueuse/core'
 
-const isOffline = ref(!navigator.onLine);
+const isOnline = useOnline()
 const isDismissed = ref(false);
-
-function checkNetworkStatus() {
-    isOffline.value = !navigator.onLine;
-    isDismissed.value = false;
-}
 
 function closeBanner() {
     isDismissed.value = true;
 }
-
-onMounted(() => {
-    window.addEventListener("online", checkNetworkStatus);
-    window.addEventListener("offline", checkNetworkStatus);
-});
-
-onUnmounted(() => {
-    window.removeEventListener("online", checkNetworkStatus);
-    window.removeEventListener("offline", checkNetworkStatus);
-});
 </script>
 
 <template>
     <div
-        v-if="isOffline && !isDismissed"
+        v-if="!isOnline && !isDismissed"
         class="cx-offline-banner"
         role="alert"
         aria-live="assertive"
