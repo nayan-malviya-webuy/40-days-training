@@ -61,11 +61,6 @@ async function handleSubmit() {
     }
 }
 
-function onKeydown(e) {
-    if (e.key === 'Escape') controller.closeModal()
-}
-onMounted(() => window.addEventListener('keydown', onKeydown))
-onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
 </script>
 
 <template>

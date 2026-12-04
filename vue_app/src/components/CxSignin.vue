@@ -34,12 +34,6 @@ async function handleSubmit() {
     }
 }
 
-// Esc dabane par modal band
-function onKeydown(e) {
-    if (e.key === 'Escape') controller.closeModal()
-}
-onMounted(() => window.addEventListener('keydown', onKeydown))
-onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
 </script>
 
 <template>
