@@ -1,4 +1,5 @@
 <script setup>
+import { toast } from '@/store/useToast';
 import { ref } from 'vue';
 
 const props = defineProps({
@@ -15,6 +16,9 @@ const isFavourite = ref(false);
 // Toggle favourite
 const toggleFavourite = () => {
     isFavourite.value = !isFavourite.value;
+
+    if(isFavourite.value)toast('Product added to wishlist')
+    else toast('Product removed from wishlist')
 
     console.log(
         isFavourite.value

@@ -3,7 +3,7 @@
     <NearestStoreBanner />
     <CxHeader />
     <LeftDrawer />
-    <!-- <AuthModal /> -->
+    <CxModal />
     <main>
         <RouterView />
     </main>
@@ -16,5 +16,5 @@ import CxFooter from '@/components/CxFooter.vue';
 import OfflineNotification from '@/components/OfflineNotification.vue';
 import NearestStoreBanner from '@/components/NearestStoreBanner.vue';
 import LeftDrawer from '@/components/LeftDrawer.vue';
-import AuthModal from '@/components/AuthModal.vue';
+import CxModal from '@/components/CxModal.vue';
 </script>
