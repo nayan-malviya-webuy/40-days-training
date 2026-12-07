@@ -10,10 +10,8 @@ const props = defineProps({
     classes: String
 });
 
-// Wishlist state
 const isFavourite = ref(false);
 
-// Toggle favourite
 const toggleFavourite = () => {
     isFavourite.value = !isFavourite.value;
 
@@ -34,7 +32,7 @@ const addToBasket = () => {
 </script>
 
 <template>
-    <div :class="[
+    <RouterLink :to="`product/` + product.id" :class="[
         'group relative flex min-w-0 flex-col overflow-hidden rounded-[26px]',
         'border border-gray-200 bg-white transition-all duration-300 hover:shadow-lg min-w-[280px]',
         classes
@@ -105,5 +103,5 @@ const addToBasket = () => {
             </div>
         </div>
 
-    </div>
+    </RouterLink>
 </template>

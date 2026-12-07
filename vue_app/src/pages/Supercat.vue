@@ -15,7 +15,7 @@
             :key="section.endpoint"
             class="my-20 me-0 mt-2"
             :title="section.title"
-            :endpoints="section.endpoint"
+            :endpoint="section.endpoint"
         />
     </div>
 
