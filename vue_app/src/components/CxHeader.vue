@@ -1,3 +1,15 @@
+
+<script setup>
+import { useCmsStore } from '@/store/cms';
+import { useComponentController } from '@/store/componentController'
+const controller = useComponentController();
+
+const cms = useCmsStore();
+
+const catPages = cms.getNameAndIdOfCats()
+</script>
+
+
 <template>
     <header class="w-full bg-primary text-white font-primary">
 
@@ -36,7 +48,7 @@
             <div class="flex shrink-0 items-center gap-10">
 
                 <!-- Account -->
-                <button class="flex min-w-[65px] flex-col items-center justify-center gap-1 cursor-pointer">
+                <button class="flex min-w-[65px] flex-col items-center justify-center gap-1 cursor-pointer" @click="controller.openModal()">
                     <i class="fa-regular fa-user text-[25px]"></i>
                     <span class="text-base font-semibold">Account</span>
                 </button>
@@ -61,7 +73,7 @@
         <nav class="min-h-[49px]">
             <div class="mx-auto flex max-w-[1556px] items-center justify-center gap-6 overflow-x-auto px-5 py-3">
 
-                <a href="/" class="whitespace-nowrap text-sm font-semibold">Home</a>
+                <RouterLink to="/" class="whitespace-nowrap text-sm font-semibold">Home</RouterLink>
 
                 <RouterLink v-for="catPage in catPages" :key="catPage.catPageId" :to="{
                     path: '/supercat',
@@ -78,15 +90,3 @@
     </header>
 </template>
 
-
-<script setup>
-import { useCmsStore } from '@/store/cms';
-import { useComponentController } from '@/store/componentController'
-import { computed } from 'vue';
-const controller = useComponentController();
-
-const cms = useCmsStore();
-
-const catPages = cms.getNameAndIdOfCats()
-
-</script>
