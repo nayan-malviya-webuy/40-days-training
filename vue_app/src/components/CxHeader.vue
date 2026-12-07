@@ -1,12 +1,43 @@
-
 <script setup>
 import { useCmsStore } from '@/store/cms';
 import { useComponentController } from '@/store/componentController'
-const controller = useComponentController();
+import { ref } from 'vue';
+import { useRoute, useRouter } from 'vue-router';
 
+const controller = useComponentController();
 const cms = useCmsStore();
 
-const catPages = cms.getNameAndIdOfCats()
+const route = useRoute();
+const router = useRouter();
+
+const catPages = cms.getNameAndIdOfCats();
+
+const stext = ref('');
+
+const handleSearch = () => {
+    // console.log('kuchh to search krne kee kosis kee jaa rhee hai')
+    const searchText = stext.value.trim();
+
+    // console.log(searchText + ' search krne kee kosis kee jaa rhee hai')
+
+    if (!searchText) return;
+
+    if (route.path === '/search') {
+        router.replace({
+            query: {
+                ...route.query,
+                stext: searchText
+            }
+        });
+    } else {
+        router.push({
+            path: '/search',
+            query: {
+                stext: searchText
+            }
+        });
+    }
+}
 </script>
 
 
@@ -34,8 +65,9 @@ const catPages = cms.getNameAndIdOfCats()
             </div>
 
             <!-- Search Section -->
-            <form class="flex h-[52px] min-w-0 flex-1 items-center overflow-hidden rounded-full bg-white">
-                <input type="search" placeholder="What do you want to buy?"
+            <form @submit.prevent="handleSearch"
+                class="flex h-[52px] min-w-0 flex-1 items-center overflow-hidden rounded-full bg-white">
+                <input v-model="stext" type="search" placeholder="What do you want to buy?"
                     class="h-full w-full min-w-0 bg-transparent px-5 text-[17px] text-heading outline-none placeholder:text-muted" />
 
                 <button type="submit"
@@ -48,7 +80,8 @@ const catPages = cms.getNameAndIdOfCats()
             <div class="flex shrink-0 items-center gap-10">
 
                 <!-- Account -->
-                <button class="flex min-w-[65px] flex-col items-center justify-center gap-1 cursor-pointer" @click="controller.openModal()">
+                <button class="flex min-w-[65px] flex-col items-center justify-center gap-1 cursor-pointer"
+                    @click="controller.openModal()">
                     <i class="fa-regular fa-user text-[25px]"></i>
                     <span class="text-base font-semibold">Account</span>
                 </button>
@@ -89,4 +122,3 @@ const catPages = cms.getNameAndIdOfCats()
 
     </header>
 </template>
-

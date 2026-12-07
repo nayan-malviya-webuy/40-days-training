@@ -2,26 +2,23 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import BannerFrame from './BannerFrame.vue'
 
-// banners: [{ src: '', alt: '', href: '' }]
 const props = defineProps({
   banners: { type: Array, required: true },
-  frameImage: { type: String, default: undefined }, // undefined => BannerFrame ki default image
+  frameImage: { type: String, default: undefined }, 
   autoplay: { type: Boolean, default: true },
   interval: { type: Number, default: 3000 },
   classes : {type: String, default: ''}
 })
 
 const track = ref(null)
-const index = ref(0) // slides ke hisaab se position (clone included)
+const index = ref(0)
 const isCarousel = computed(() => props.banners.length > 1)
 const total = computed(() => props.banners.length)
 
-// carousel me last ke baad first ki clone slide lagti hai
 const slides = computed(() =>
   isCarousel.value ? [...props.banners, props.banners[0]] : props.banners
 )
 
-// dots ke liye real index (clone par bhi 0 dikhaye)
 const current = computed(() => (total.value ? index.value % total.value : 0))
 
 let isJumping = false
@@ -34,7 +31,6 @@ function scrollToIndex(i, smooth = true) {
 
 function next() {
   if (!isCarousel.value) return
-  // index <= total tak jaayega (total = clone slide)
   if (index.value >= total.value) return
   index.value++
   scrollToIndex(index.value)
@@ -43,7 +39,6 @@ function next() {
 function prev() {
   if (!isCarousel.value) return
   if (index.value === 0) {
-    // first se peeche: chupke se clone par jump, phir last tak smooth left move
     jumpTo(total.value)
     index.value = total.value - 1
     requestAnimationFrame(() => scrollToIndex(index.value))
@@ -70,7 +65,6 @@ function onScroll() {
   if (!el || isJumping) return
   index.value = Math.round(el.scrollLeft / el.clientWidth)
 
-  // scroll rukne ke baad check: agar clone par hain to asli first par jump
   clearTimeout(scrollEndTimer)
   scrollEndTimer = setTimeout(() => {
     if (isCarousel.value && index.value >= total.value) {
@@ -100,7 +94,6 @@ onBeforeUnmount(() => {
 <template>
   <BannerFrame :frame-image="frameImage" @mouseenter="stop" @mouseleave="start" :classes="props.classes">
     <div class="relative h-full">
-      <!-- track: native swipe via scroll-snap -->
       <div
         ref="track"
         class="no-scrollbar flex h-full snap-x snap-mandatory"

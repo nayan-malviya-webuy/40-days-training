@@ -1,5 +1,7 @@
 import DefaultLayout from "@/layouts/DefaultLayout.vue";
 import Home from "@/pages/Home.vue";
+import ProductDetails from "@/pages/ProductDetails.vue";
+import Search from "@/pages/Search.vue";
 import Supercat from "@/pages/Supercat.vue";
 import { createWebHistory, createRouter } from "vue-router";
 
@@ -15,6 +17,14 @@ const routes = [
             {
                 path : 'supercat',
                 component : Supercat
+            },
+            {
+                path : 'search',
+                component : Search
+            },
+            {
+                path : 'product/:id',
+                component : ProductDetails
             }
         ] 
     }
