@@ -11,7 +11,7 @@ const homeBanners = [
 </script>
 
 <template>
-  <section class="cx-container grid h-[250px] grid-cols-[9fr_3fr] gap-8">
+  <section class="cx-container flex flex-col-reverse gap-8 md:h-[250px] md:flex-row">
     <BannerCarousel :banners="homeBanners" />
     <SellBanner />
   </section>

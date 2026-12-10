@@ -1,4 +1,5 @@
 <script setup>
+import router from '@/router';
 import { toast } from '@/store/useToast';
 import { ref } from 'vue';
 
@@ -32,7 +33,7 @@ const addToBasket = () => {
 </script>
 
 <template>
-    <RouterLink :to="`product/` + product.id" :class="[
+    <div  :class="[
         'group relative flex min-w-0 flex-col overflow-hidden rounded-[26px]',
         'border border-gray-200 bg-white transition-all duration-300 hover:shadow-lg min-w-[280px]',
         classes
@@ -42,8 +43,8 @@ const addToBasket = () => {
         <div class="relative flex h-[255px] items-center justify-center
                     rounded-[24px] bg-white p-5">
 
-            <!-- Product Image -->
-            <img :src="product.image" :alt="product.name" class="h-full w-full object-contain" />
+            <!-- Product Image :to="`product/` + product.id" -->
+            <img :src="product.image" :alt="product.name" class="h-full w-full object-contain cursor-pointer" @click="router.push('product/' + product.id)" />
 
             <!-- Warranty Badge -->
             <img :src="product.badge" alt="5 Year Warranty" class="absolute left-5 top-5 z-10 h-[65px] w-[65px]
@@ -103,5 +104,5 @@ const addToBasket = () => {
             </div>
         </div>
 
-    </RouterLink>
+    </div>
 </template>

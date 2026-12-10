@@ -45,28 +45,28 @@ const handleSearch = () => {
     <header class="w-full bg-primary text-white font-primary">
 
         <!-- Main Header -->
-        <div class="mx-auto flex min-h-[100px] max-w-[1556px] items-center gap-10 px-5">
+        <div class="mx-auto flex min-h-[100px] max-w-[1556px] justify-between items-center gap-1 md:gap-10 px-2 sm:px-8">
 
             <!-- Left Section: Menu + Logo -->
-            <div class="flex shrink-0 items-center gap-8">
+            <div class="flex shrink-0 items-center gap-2 md:gap-8">
 
                 <!-- Menu -->
                 <button class="flex w-14 flex-col items-center justify-center gap-1 cursor-pointer"
                     @click="controller.toggleSidebar()">
                     <i class="fa-solid fa-bars-staggered text-[27px]"></i>
-                    <span class="text-base font-semibold">Menu</span>
+                    <span class="text-base font-semibold hidden md:inline">Menu</span>
                 </button>
 
                 <!-- Logo -->
                 <a href="/" class="flex shrink-0 items-center">
-                    <img src="../assets/images/logo.png" alt="CeX" class="h-[52px] w-auto object-contain" />
+                    <img src="../assets/images/logo.png" alt="CeX" class="h-[45px] md:h-[52px] w-auto object-contain" />
                 </a>
 
             </div>
 
             <!-- Search Section -->
-            <form @submit.prevent="handleSearch"
-                class="flex h-[52px] min-w-0 flex-1 items-center overflow-hidden rounded-full bg-white">
+            <form @submit.prevent="handleSearch" 
+                class="flex h-[52px] min-w-0 flex-1 items-center overflow-hidden rounded-full bg-white hidden lg:flex">
                 <input v-model="stext" type="search" placeholder="What do you want to buy?"
                     class="h-full w-full min-w-0 bg-transparent px-5 text-[17px] text-heading outline-none placeholder:text-muted" />
 
@@ -77,30 +77,41 @@ const handleSearch = () => {
             </form>
 
             <!-- Right Section -->
-            <div class="flex shrink-0 items-center gap-10">
+            <div class="flex shrink-0 items-center gap-4 md:gap-8">
 
                 <!-- Account -->
-                <button class="flex min-w-[65px] flex-col items-center justify-center gap-1 cursor-pointer"
+                <button class="flex flex-col items-center justify-center gap-1 cursor-pointer"
                     @click="controller.openModal()">
                     <i class="fa-regular fa-user text-[25px]"></i>
-                    <span class="text-base font-semibold">Account</span>
+                    <span class="text-base font-semibold hidden md:inline">Account</span>
                 </button>
 
                 <!-- Basket -->
-                <a href="/basket" class="flex min-w-[65px] flex-col items-center justify-center gap-1 no-underline">
+                <RouterLink to="/" class="flex flex-col items-center justify-center gap-1 no-underline">
                     <i class="fa-solid fa-basket-shopping text-[25px]"></i>
-                    <span class="text-base font-semibold">Basket</span>
-                </a>
+                    <span class="text-base font-semibold hidden md:inline">Basket</span>
+                </RouterLink>
 
                 <!-- Sell Button -->
-                <a href="/sell"
-                    class="flex h-[54px] w-[155px] shrink-0 items-center justify-center rounded-full bg-white text-base font-bold text-heading no-underline transition hover:bg-surface-secondary">
+                <RouterLink to="/"
+                    class="flex h-[54px] px-4 shrink-0 items-center justify-center rounded-full bg-white text-sm base:text-base font-bold text-heading no-underline transition hover:bg-surface-secondary">
                     Sell to CeX
-                </a>
+                </RouterLink>
 
             </div>
 
         </div>
+
+        <form @submit.prevent="handleSearch" 
+                class="flex h-[52px] min-w-0 flex-1 items-center overflow-hidden rounded-full bg-white lg:hidden mx-20 md:mx-30 my-3">
+                <input v-model="stext" type="search" placeholder="What do you want to buy?"
+                    class="h-full w-full min-w-0 bg-transparent px-5 text-[17px] text-heading outline-none placeholder:text-muted" />
+
+                <button type="submit"
+                    class="flex h-full w-[60px] shrink-0 items-center justify-center text-heading transition hover:text-primary">
+                    <i class="fa-solid fa-magnifying-glass text-xl"></i>
+                </button>
+            </form>
 
         <!-- Navigation -->
         <nav class="min-h-[49px]">
