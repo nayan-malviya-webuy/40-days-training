@@ -1,4 +1,5 @@
 import DefaultLayout from "@/layouts/DefaultLayout.vue";
+import Account from "@/pages/Account.vue";
 import Home from "@/pages/Home.vue";
 import ProductDetails from "@/pages/ProductDetails.vue";
 import Search from "@/pages/Search.vue";
@@ -25,6 +26,10 @@ const routes = [
             {
                 path : 'product/:id',
                 component : ProductDetails
+            },
+            {
+                path : 'user/account',
+                component : Account
             }
         ] 
     }
