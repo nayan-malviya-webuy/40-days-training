@@ -1,4 +1,5 @@
 <script setup>
+import AppIcon from '@/components/AppIcon.vue'
 import { onBeforeUnmount, onMounted, reactive, ref } from 'vue'
 import { useComponentController } from '@/store/componentController'
 
@@ -75,7 +76,7 @@ async function handleSubmit() {
                 class="grid size-9 place-items-center rounded-full cursor-pointer transition"
                 @click="controller.closeModal()"
             >
-                <i class="fa-solid fa-xmark text-2xl"></i>
+                <AppIcon name="xmark" class="text-2xl" />
             </button>
         </div>
 
@@ -157,7 +158,7 @@ async function handleSubmit() {
                             class="absolute right-4 top-1/2 grid size-9 -translate-y-1/2 place-items-center cursor-pointer"
                             @click="showPassword = !showPassword"
                         >
-                            <i :class="showPassword ? 'fa-regular fa-eye' : 'fa-regular fa-eye-slash'" class="text-xl"></i>
+                            <AppIcon :name="showPassword ? 'eye' : 'eye-slash'" class="text-xl" />
                         </button>
                     </div>
                 </div>
@@ -176,7 +177,7 @@ async function handleSubmit() {
                                 <option value="" disabled>CC ##</option>
                                 <option v-for="c in countryCodes" :key="c.label" :value="c.value">{{ c.label }}</option>
                             </select>
-                            <i class="fa-solid fa-chevron-down pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-sm"></i>
+                            <AppIcon name="chevron-down" class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-sm" />
                         </div>
                         <input
                             id="signup-phone"

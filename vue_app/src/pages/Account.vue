@@ -1,25 +1,27 @@
 <!-- Main and very important page in user/account visible after signing  to show left nav (sidebar) and pages -->
 
 <script setup>
-import AddressPage from '@/components/account/AddressPage.vue';
-import Cancel from '@/components/account/Cancel.vue';
-import MemberShipPage from '@/components/account/MemberShipPage.vue';
 import MyAccountSideNav from '@/components/account/MyAccountSideNav.vue';
-import Paypal from '@/components/account/Paypal.vue';
-import Profile from '@/components/account/Profile.vue';
-import SavedPaymentCard from '@/components/account/SavedPaymentCard.vue';
 import CxBreadcrumb from '@/components/CxBreadcrumb.vue';
-import BankDetails from '@/components/account/BankDetails.vue';
+import { computed, defineAsyncComponent, watch } from 'vue';
 
-import { computed, watch } from 'vue';
+
+const AddressPage = defineAsyncComponent(() => import('@/components/account/AddressPage.vue'));
+const Cancel = defineAsyncComponent(() => import('@/components/account/Cancel.vue'));
+const MemberShipPage = defineAsyncComponent(() => import('@/components/account/MemberShipPage.vue'));
+const Paypal = defineAsyncComponent(() => import('@/components/account/Paypal.vue'));
+const Profile = defineAsyncComponent(() => import('@/components/account/Profile.vue'));
+const SavedPaymentCard = defineAsyncComponent(() => import('@/components/account/SavedPaymentCard.vue'));
+const BankDetails = defineAsyncComponent(() => import('@/components/account/BankDetails.vue'));
+const Purchase = defineAsyncComponent(() => import('@/components/account/Purchase.vue'));
+const Sales = defineAsyncComponent(() => import('@/components/account/Sales.vue'));
+const Fabourites = defineAsyncComponent(() => import('@/components/account/Fabourites.vue'));
+const RecentlyViewed = defineAsyncComponent(() => import('@/components/account/RecentlyViewed.vue'));
+const MembershipAbilities = defineAsyncComponent(() => import('@/components/account/MembershipAbilities.vue'));
+const YourAlerts = defineAsyncComponent(() => import('@/components/account/YourAlerts.vue'));
+const MessageCenter = defineAsyncComponent(() => import('@/components/account/MessageCenter.vue'));
+
 import { useRoute, useRouter } from 'vue-router';
-import Purchase from '@/components/account/Purchase.vue';
-import Sales from '@/components/account/Sales.vue';
-import Fabourites from '@/components/account/Fabourites.vue';
-import RecentlyViewed from '@/components/account/RecentlyViewed.vue';
-import MembershipAbilities from '@/components/account/MembershipAbilities.vue';
-import YourAlerts from '@/components/account/YourAlerts.vue';
-import MessageCenter from '@/components/account/MessageCenter.vue';
 
 const route = useRoute();
 const router = useRouter();
@@ -58,10 +60,10 @@ if (!page.value) {
             />
         </aside>
 
-        <main class="w-full min-w-0 md:w-[75%] lg:w-[80%]">
-            <Purchase v-if="page === 'purchase'" :activeSlotName="tab" />
+        <section class="w-full min-w-0 md:w-[75%] lg:w-[80%]" aria-label="account-details">
+            <Purchase v-if="page === 'purchase'" />
 
-            <Profile v-if="page === 'profile'" />
+            <Profile v-else-if="page === 'profile'" />
 
             <AddressPage v-else-if="page === 'address'" />
 
@@ -87,7 +89,7 @@ if (!page.value) {
 
             <MessageCenter v-else-if="page === 'messageCenter'" />
 
-        </main>
+        </section>
 
     </div>
 

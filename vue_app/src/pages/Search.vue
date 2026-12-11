@@ -1,7 +1,7 @@
 <script setup>
 import { ref, computed, watch, onBeforeUnmount } from 'vue'
 import { useRoute } from 'vue-router'
-import axios from 'axios'
+import { isCancel } from '@/api/http'
 import CxBreadcrumb from '@/components/CxBreadcrumb.vue'
 import CXProductCard from '@/components/CXProductCard.vue'
 import { productsApi } from '@/api/productApi.js'
@@ -42,7 +42,7 @@ async function fetchSearchProducts(text) {
         const data = await productsApi.search(text, { limit: 20 }, ctrl.signal)
         sProducts.value = productForCarousel(data)
     } catch (e) {
-        if (axios.isCancel(e)) return
+        if (isCancel(e)) return
         sProducts.value = []
         error.value = 'Could not load products. Please try again.'
     } finally {

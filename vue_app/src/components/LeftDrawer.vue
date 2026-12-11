@@ -1,5 +1,6 @@
 
 <script setup>
+import AppIcon from '@/components/AppIcon.vue';
 import { useComponentController } from '@/store/componentController'
 
 const controller = useComponentController()
@@ -17,10 +18,11 @@ console.log(controller.isSidebarOpen)
                 Menu
             </h2>
 
-            <i
-                class="fa-solid fa-x cursor-pointer text-xl text-gray-700 transition-colors"
+            <AppIcon
+                name="xmark"
+                class="cursor-pointer text-xl text-gray-700 transition-colors"
                 @click="controller.toggleSidebar()"
-            ></i>
+            />
         </div>
 
         <!-- Buy Section -->

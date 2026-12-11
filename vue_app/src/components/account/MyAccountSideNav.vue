@@ -1,6 +1,7 @@
 <!-- main Sidemenu(left sidebar) in user/account responsible for switching pages in user/account -->
 
 <script setup>
+import AppIcon from '@/components/AppIcon.vue';
 import router from '@/router';
 
 defineProps({
@@ -34,10 +35,10 @@ const navigationGroups = [
     {
         type: 'quick',
         links: [
-            { label: 'Your Purchase', value: 'purchase', icon: 'fa-solid fa-cube'},
-            { label: 'Your Sales', value: 'sales', icon: 'fa-solid fa-tag' },
-            { label: 'Favourites', value: 'favourites', icon: 'fa-regular fa-heart' },
-            { label: 'Recently Viewed', value: 'recentlyviewed', icon: 'fa-solid fa-clock-rotate-left' }
+            { label: 'Your Purchase', value: 'purchase', icon: 'cube'},
+            { label: 'Your Sales', value: 'sales', icon: 'tag' },
+            { label: 'Favourites', value: 'favourites', icon: 'heart' },
+            { label: 'Recently Viewed', value: 'recentlyviewed', icon: 'clock-rotate-left' }
         ]
     },
     {
@@ -89,10 +90,12 @@ const navigationGroups = [
                     ? 'bg-[#e20a03] text-white'
                     : 'bg-transparent text-black hover:bg-[#e20a03] hover:text-white'
             ]">
-                <i v-if="link.icon" :class="[
-                    link.icon,
-                    'shrink-0 rounded-[6px] bg-black text-white flex items-center justify-center py-1 px-3'
-                ]" style="display: flex !important;"></i>
+                <span
+                    v-if="link.icon"
+                    class="shrink-0 rounded-[6px] bg-black text-white flex items-center justify-center py-1 px-3"
+                >
+                    <AppIcon :name="link.icon" />
+                </span>
 
                 {{ link.label }}
             </button>

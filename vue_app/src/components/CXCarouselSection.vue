@@ -10,27 +10,32 @@ const { classes, title, endpoint } = defineProps({
     endpoint: String
 });
 
-const loading = ref(true);
+const loading = ref(false);
 const products = ref([]);
 
 onMounted(() => {
     loading.value = true
     productsApi.byEndpoint(endpoint, false).then((r) => {
         products.value = productForCarousel(r)
+    }).catch((err) => {
+        console.error('Failed to load carousel products:', err)
+    }).finally(() => {
+        loading.value = false;
     })
 })
 </script>
 
 <template>
     <section :class="['cx-container', classes]">
-        <h2 class="text-2xl font-semibold mb-2">{{ title }}</h2>
+        <h1 class="text-2xl font-semibold mb-2">{{ title }}</h1>
 
-        <div class="mt-4 mb-6" v-if="loading.value">
+        <div class="mt-4 mb-6" v-if="loading">
             Products are Loading...
         </div>
 
-        <div v-if="!loading.value" class="mt-4 flex gap-6 overflow-x-scroll mb-6 scrollbar-none">
-            <CXProductCard v-for="product in products" :key="product.id" :product="product" classes="w-[280px] border bg-white" />
+        <div v-else class="mt-4 flex gap-6 overflow-x-scroll mb-6 scrollbar-none">
+            <CXProductCard v-for="product in products" :key="product.id" :product="product"
+                classes="w-[280px] border bg-white" />
         </div>
 
     </section>

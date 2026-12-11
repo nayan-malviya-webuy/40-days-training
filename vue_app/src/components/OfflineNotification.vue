@@ -1,5 +1,6 @@
 
 <script setup>
+import AppIcon from '@/components/AppIcon.vue';
 import { ref} from "vue";
 import { useOnline } from '@vueuse/core'
 
@@ -19,7 +20,7 @@ function closeBanner() {
         aria-live="assertive"
     >
         <div class="cx-offline-message">
-            <i class="fa-solid fa-circle-exclamation"></i>
+            <AppIcon name="circle-exclamation" />
 
             <p>
                 <strong>You are currently offline</strong>
@@ -33,7 +34,7 @@ function closeBanner() {
             aria-label="Close offline banner"
             @click="closeBanner"
         >
-            <i class="fa-solid fa-xmark"></i>
+            <AppIcon name="xmark" />
         </button>
     </div>
 </template>
@@ -58,7 +59,7 @@ function closeBanner() {
     font-size: 15px;
 }
 
-.cx-offline-message > i {
+.cx-offline-message > svg {
     font-size: 19px;
 }
 
@@ -98,7 +99,7 @@ function closeBanner() {
         font-size: 13px;
     }
 
-    .cx-offline-message > i {
+    .cx-offline-message > svg {
         font-size: 16px;
     }
 }

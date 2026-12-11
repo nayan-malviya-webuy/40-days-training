@@ -1,3 +1,7 @@
+<script setup>
+import AppIcon from '@/components/AppIcon.vue';
+</script>
+
 <template>
     <div
         class="relative flex min-h-12 w-full items-center justify-end
@@ -15,9 +19,9 @@
             border-0 bg-transparent p-0 text-sm text-white
             max-[600px]:text-xs"
         >
-            <i class="fa-solid fa-store"></i>
+            <AppIcon name="store" />
             <span>Nearest Store: Use your current location</span>
-            <i class="fa-solid fa-angle-right"></i>
+            <AppIcon name="chevron-right" />
         </button>
     </div>
 </template>

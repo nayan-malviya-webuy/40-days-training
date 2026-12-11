@@ -1,6 +1,7 @@
 <!-- saved Payment card Page in user/account -->
 
 <script setup>
+import AppIcon from '@/components/AppIcon.vue';
 import { useRouter } from 'vue-router'
 
 const router = useRouter()
@@ -26,7 +27,7 @@ function continueShopping() {
                    bg-[#eaf8fd] rounded-[25px]
                    px-6 py-6 mb-7"
         >
-            <i class="fa-regular fa-circle-info text-2xl shrink-0"></i>
+            <AppIcon name="circle-info" class="text-2xl shrink-0" />
 
             <p class="text-sm md:text-lg">
                 Important: Cards saved before May 2025 aren’t available

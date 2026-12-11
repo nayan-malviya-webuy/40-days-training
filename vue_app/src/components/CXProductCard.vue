@@ -1,4 +1,5 @@
 <script setup>
+import AppIcon from '@/components/AppIcon.vue';
 import router from '@/router';
 import { toast } from '@/store/useToast';
 import { ref } from 'vue';
@@ -44,22 +45,20 @@ const addToBasket = () => {
                     rounded-[24px] bg-white p-5">
 
             <!-- Product Image :to="`product/` + product.id" -->
-            <img :src="product.image" :alt="product.name" class="h-full w-full object-contain cursor-pointer" @click="router.push('product/' + product.id)" />
+            <img loading="lazy" decoding="async" :src="product.image" :alt="product.name" class="h-full w-full object-contain cursor-pointer" @click="router.push('/product/' + product.id)" />
 
             <!-- Warranty Badge -->
-            <img :src="product.badge" alt="5 Year Warranty" class="absolute left-5 top-5 z-10 h-[65px] w-[65px]
+            <img loading="lazy" decoding="async" :src="product.badge" alt="5 Year Warranty" class="absolute left-5 top-5 z-10 h-[65px] w-[65px]
                        object-contain" />
 
             <!-- Favourite Button -->
             <button type="button" @click="toggleFavourite"
                 :aria-label="isFavourite ? 'Remove from wishlist' : 'Add to wishlist'" class="absolute right-4 top-5 z-20 cursor-pointer
                        text-2xl transition-all duration-200">
-                <i :class="[
-                    'fa-heart',
-                    isFavourite
-                        ? 'fa-solid text-red-600'
-                        : 'fa-regular text-black'
-                ]"></i>
+                <AppIcon
+                    :name="isFavourite ? 'heart-solid' : 'heart'"
+                    :class="isFavourite ? 'text-red-600' : 'text-black'"
+                />
             </button>
         </div>
 
@@ -68,7 +67,7 @@ const addToBasket = () => {
 
             <!-- Rating -->
             <div class="mb-4 flex items-center justify-end gap-1">
-                <i class="fa-solid fa-star text-[16px] text-yellow-400"></i>
+                <AppIcon name="star-solid" class="text-[16px] text-yellow-400" />
 
                 <span class="text-[15px] font-semibold text-gray-600">
                     {{ product.rating }}
@@ -98,7 +97,7 @@ const addToBasket = () => {
                            rounded-full bg-[#e20a03] text-white
                            transition-all duration-200
                            hover:bg-red-700 hover:scale-105">
-                    <i class="fa-solid fa-basket-shopping text-[21px]"></i>
+                    <AppIcon name="basket" class="text-[21px]" />
                 </button>
 
             </div>

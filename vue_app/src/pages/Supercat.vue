@@ -8,6 +8,7 @@
             class="cx-container mt-1 h-[250px]"
             :banners="banner.bannerImages"
             :frame-image="banner.frameImage"
+            :is-lcp="true"
         />
 
         <CXCarouselSection

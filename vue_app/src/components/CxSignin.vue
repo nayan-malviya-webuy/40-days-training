@@ -1,4 +1,5 @@
 <script setup>
+import AppIcon from '@/components/AppIcon.vue'
 import { onBeforeUnmount, onMounted, reactive, ref } from 'vue'
 import { useComponentController } from '@/store/componentController'
 
@@ -44,7 +45,7 @@ async function handleSubmit() {
             <button type="button" aria-label="Close"
                 class="grid size-9 place-items-center rounded-full cursor-pointer transition"
                 @click="controller.closeModal()">
-                <i class="fa-solid fa-xmark text-2xl"></i>
+                <AppIcon name="xmark" class="text-2xl" />
             </button>
         </div>
 
@@ -82,7 +83,7 @@ async function handleSubmit() {
                 <button type="button" :aria-label="showPassword ? 'Hide password' : 'Show password'"
                     class="absolute right-4 top-1/2 grid size-9 -translate-y-1/2 place-items-center cursor-pointer"
                     @click="showPassword = !showPassword">
-                    <i :class="showPassword ? 'fa-regular fa-eye' : 'fa-regular fa-eye-slash'" class="text-xl"></i>
+                    <AppIcon :name="showPassword ? 'eye' : 'eye-slash'" class="text-xl" />
                 </button>
             </div>
 
@@ -95,7 +96,7 @@ async function handleSubmit() {
             <!-- <div class="mt-5 flex h-[80px] items-center justify-between rounded border border-black/10 bg-surface-secondary px-3">
                 <div class="flex items-center gap-3">
                     <span class="grid size-9 place-items-center rounded-full bg-green-600 text-white">
-                        <i class="fa-solid fa-check"></i>
+                        <AppIcon name="check" />
                     </span>
                     <span class="text-base">Success!</span>
                 </div>

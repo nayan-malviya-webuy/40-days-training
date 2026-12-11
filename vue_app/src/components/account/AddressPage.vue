@@ -1,6 +1,7 @@
 <!-- Address Page in User/Account Tabs -->
 
 <script setup>
+import AppIcon from '@/components/AppIcon.vue';
 import { ref } from 'vue';
 
 const addresses = ref([
@@ -22,7 +23,7 @@ const addresses = ref([
         </h2>
 
         <div class="flex items-center gap-4 bg-sky-100 rounded-[24px] px-6 py-7 mb-10">
-            <!-- <i class="fa-regular fa-circle-info text-2xl shrink-0"></i> -->
+            <!-- <AppIcon name="circle-info" class="text-2xl shrink-0" /> -->
 
             <p class="text-base">
                 Please note that online orders can only be shipped within
@@ -36,7 +37,7 @@ const addresses = ref([
         <button
             class="flex items-center gap-3 bg-[#1b1b1b] text-white rounded-full px-5 py-2.5 mb-5"
         >
-            <i class="fa-solid fa-plus text-lg"></i>
+            <AppIcon name="plus" class="text-lg" />
             <span class="font-medium">Add New Address</span>
         </button>
 

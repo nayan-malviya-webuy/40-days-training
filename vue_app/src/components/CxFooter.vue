@@ -1,3 +1,7 @@
+<script setup>
+import AppIcon from '@/components/AppIcon.vue';
+</script>
+
 <template>
     <footer class="relative bg-black px-[5.2%] pt-[65px] pb-[35px] text-white max-md:px-5 max-md:pt-10 max-md:pb-[100px]">
 
@@ -32,16 +36,16 @@
 
             <div class="flex items-start justify-end gap-5 max-md:justify-start">
                 <a href="#" class="flex size-8 items-center justify-center rounded-full bg-[#e6007e] text-[17px] text-white no-underline">
-                    <i class="fa-brands fa-instagram"></i>
+                    <AppIcon name="instagram" />
                 </a>
                 <a href="#" class="flex size-8 items-center justify-center rounded-full bg-[#1877f2] text-[17px] text-white no-underline">
-                    <i class="fa-brands fa-facebook-f"></i>
+                    <AppIcon name="facebook" />
                 </a>
                 <a href="#" class="flex size-8 items-center justify-center rounded-full bg-[#ff0000] text-[17px] text-white no-underline">
-                    <i class="fa-brands fa-youtube"></i>
+                    <AppIcon name="youtube" />
                 </a>
                 <a href="#" class="flex size-8 items-center justify-center rounded-full bg-white text-[17px] text-black no-underline">
-                    <i class="fa-brands fa-x-twitter"></i>
+                    <AppIcon name="x-twitter" />
                 </a>
             </div>
 
@@ -58,7 +62,7 @@
             <div class="flex justify-center gap-[22px] max-md:flex-wrap">
 
                 <a href="#" class="flex items-center gap-[10px] rounded-[7px] border border-[#999] px-[13px] py-[7px] text-[21px] leading-tight text-white no-underline">
-                    <i class="fa-brands fa-apple text-[32px]"></i>
+                    <AppIcon name="apple" class="text-[32px]" />
                     <span class="flex flex-col text-left font-semibold">
                         <small class="text-[10px] font-normal">Download on the</small>
                         App Store
@@ -66,7 +70,7 @@
                 </a>
 
                 <a href="#" class="flex items-center gap-[10px] rounded-[7px] border border-[#999] px-[13px] py-[7px] text-[21px] leading-tight text-white no-underline">
-                    <i class="fa-brands fa-google-play text-[32px]"></i>
+                    <AppIcon name="google-play" class="text-[32px]" />
                     <span class="flex flex-col text-left font-semibold">
                         <small class="text-[10px] font-normal">GET IT ON</small>
                         Google Play
@@ -84,7 +88,7 @@
             
             class="absolute right-[25px] bottom-[25px] flex size-[60px] cursor-pointer items-center justify-center rounded-full border-2 border-[#aaa] bg-white text-lg text-[#aaa] transition-colors duration-300 hover:bg-gray-200 max-md:right-[15px] max-md:bottom-[15px] max-md:size-[45px]"
         >
-            <i class="fa-solid fa-chevron-up"></i>
+            <AppIcon name="chevron-up" />
         </button>
 
     </footer>
