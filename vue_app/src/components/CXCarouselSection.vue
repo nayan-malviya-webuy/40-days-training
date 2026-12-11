@@ -27,7 +27,7 @@ onMounted(() => {
 
 <template>
     <section :class="['cx-container', classes]">
-        <h2 class="text-2xl font-semibold mb-2">{{ title }}</h2>
+        <h1 class="text-2xl font-semibold mb-2">{{ title }}</h1>
 
         <div class="mt-4 mb-6" v-if="loading">
             Products are Loading...

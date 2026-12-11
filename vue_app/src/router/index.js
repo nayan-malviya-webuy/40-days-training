@@ -1,33 +1,77 @@
 import DefaultLayout from "@/layouts/DefaultLayout.vue";
 import { createWebHistory, createRouter } from "vue-router";
 
-const routes = [
-    {
-        path : '/',
-        component : DefaultLayout,
-        children : [
-            {
-                path : '',
-                component : () => import("@/pages/Home.vue")
-            },
-            {
-                path : 'supercat',
-                component : () => import("@/pages/Supercat.vue")
-            },
-            {
-                path : 'search',
-                component : () => import("@/pages/Search.vue")
-            },
-            {
-                path : 'product/:id',
-                component : () => import("@/pages/ProductDetails.vue")
-            },
-            {
-                path : 'user/account',
-                component : () => import("@/pages/Account.vue")
-            }
-        ] 
-    }
-]
+const DEFAULT_TITLE = "CeX (WeBuy) — Buy & Sell Games, Phones, Computing & Tech";
 
-export default createRouter({history : createWebHistory(), routes})
+const routes = [
+  {
+    path: "/",
+    component: DefaultLayout,
+    children: [
+      {
+        path: "",
+        name: "home",
+        component: () => import("@/pages/Home.vue"),
+        meta: {
+          title: "CeX (WeBuy) — Buy & Sell Games, Phones, Computing & Tech",
+        },
+      },
+      {
+        path: "supercat",
+        name: "supercat",
+        component: () => import("@/pages/Supercat.vue"),
+        meta: {
+          title: "Browse Categories | CeX (WeBuy)",
+        },
+      },
+      {
+        path: "search",
+        name: "search",
+        component: () => import("@/pages/Search.vue"),
+        meta: {
+          title: "Search Products | CeX (WeBuy)",
+        },
+      },
+      {
+        path: "product/:id",
+        name: "product-details",
+        component: () => import("@/pages/ProductDetails.vue"),
+        meta: {
+          title: "Product Details | CeX (WeBuy)",
+        },
+      },
+      {
+        path: "user/account",
+        name: "account",
+        component: () => import("@/pages/Account.vue"),
+        meta: {
+          title: "My Account | CeX (WeBuy)",
+        },
+      },
+    ],
+  },
+];
+
+const router = createRouter({
+  history: createWebHistory(),
+  routes,
+  scrollBehavior() {
+    return { top: 0 };
+  },
+});
+
+router.afterEach((to) => {
+  if (to.name === "supercat" && to.query.superCatName) {
+    document.title = `${to.query.superCatName} — Buy & Sell | CeX (WeBuy)`;
+    return;
+  }
+
+  if (to.name === "search" && to.query.stext) {
+    document.title = `Search: "${to.query.stext}" | CeX (WeBuy)`;
+    return;
+  }
+
+  document.title = to.meta?.title || DEFAULT_TITLE;
+});
+
+export default router;

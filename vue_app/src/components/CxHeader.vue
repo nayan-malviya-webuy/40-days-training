@@ -115,7 +115,7 @@ const handleSearch = () => {
             </form>
 
         <!-- Navigation -->
-        <nav class="min-h-[49px]">
+        <nav class="min-h-[49px]" aria-label="Main Navigation (Pages)">
             <div class="mx-auto flex max-w-[1556px] items-center justify-center gap-6 overflow-x-auto px-5 py-3">
 
                 <RouterLink to="/" class="whitespace-nowrap text-sm font-semibold">Home</RouterLink>

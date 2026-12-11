@@ -60,7 +60,7 @@ if (!page.value) {
             />
         </aside>
 
-        <main class="w-full min-w-0 md:w-[75%] lg:w-[80%]">
+        <section class="w-full min-w-0 md:w-[75%] lg:w-[80%]" aria-label="account-details">
             <Purchase v-if="page === 'purchase'" />
 
             <Profile v-else-if="page === 'profile'" />
@@ -89,7 +89,7 @@ if (!page.value) {
 
             <MessageCenter v-else-if="page === 'messageCenter'" />
 
-        </main>
+        </section>
 
     </div>
 
