@@ -58,7 +58,7 @@ async function handleSubmit() {
             </p>
             <p class="flex flex-wrap items-center gap-x-3">
                 <span>Already signed up in-store?</span>
-                <RouterLink to="/unlock-online-access" class="font-bold underline" @click="controller.closeModal()">
+                <RouterLink to="/" class="font-bold underline" @click="controller.closeModal()">
                     Unlock Online Access
                 </RouterLink>
             </p>

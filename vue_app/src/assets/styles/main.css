@@ -1,4 +1,3 @@
-
 /* Google Fonts */
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
 
@@ -17,7 +16,12 @@
         color: var(--color-body);
     }
 
-    h1, h2, h3, h4, h5, h6 {
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
         font-family: var(--font-heading);
         color: var(--color-heading);
     }
@@ -26,9 +30,21 @@
         box-sizing: border-box;
     }
 
-    .cx-container{
+    .cx-container {
         margin: 40px 75px;
         min-height: 260px;
+    }
+
+    @media (max-width: 768px) {
+        .cx-container {
+            margin: 30px 32px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .cx-container {
+            margin: 20px 16px;
+        }
     }
 
 }
