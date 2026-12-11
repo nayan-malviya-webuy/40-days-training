@@ -1,6 +1,8 @@
 <!-- Profile page in user/Account -->
 
 <script setup>
+import AppIcon from '@/components/AppIcon.vue';
+
 const profileSections = [
     {
         title: 'Personal Info',
@@ -98,7 +100,7 @@ const profileSections = [
                         :key="field.label"
                         class="flex items-center gap-3"
                     >
-                        <i class="fa-solid fa-xmark text-sm"></i>
+                        <AppIcon name="xmark" class="text-sm" />
                         <span class="text-lg">
                             {{ field.label }}
                         </span>

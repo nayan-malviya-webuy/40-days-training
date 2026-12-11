@@ -33,10 +33,11 @@
                 </span>
 
                 <!-- Separator -->
-                <i
+                <AppIcon
                     v-if="index !== items.length - 1"
-                    class="fa-solid fa-chevron-right text-[10px] text-gray-400"
-                ></i>
+                    name="chevron-right"
+                    class="text-[10px] text-gray-400"
+                />
             </li>
 
         </ol>
@@ -44,6 +45,8 @@
 </template>
 
 <script setup>
+import AppIcon from '@/components/AppIcon.vue';
+
 defineProps({
     items: {
         type: Array,

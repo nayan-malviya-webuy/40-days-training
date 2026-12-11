@@ -1,9 +1,4 @@
 import DefaultLayout from "@/layouts/DefaultLayout.vue";
-import Account from "@/pages/Account.vue";
-import Home from "@/pages/Home.vue";
-import ProductDetails from "@/pages/ProductDetails.vue";
-import Search from "@/pages/Search.vue";
-import Supercat from "@/pages/Supercat.vue";
 import { createWebHistory, createRouter } from "vue-router";
 
 const routes = [
@@ -13,23 +8,23 @@ const routes = [
         children : [
             {
                 path : '',
-                component : Home
+                component : () => import("@/pages/Home.vue")
             },
             {
                 path : 'supercat',
-                component : Supercat
+                component : () => import("@/pages/Supercat.vue")
             },
             {
                 path : 'search',
-                component : Search
+                component : () => import("@/pages/Search.vue")
             },
             {
                 path : 'product/:id',
-                component : ProductDetails
+                component : () => import("@/pages/ProductDetails.vue")
             },
             {
                 path : 'user/account',
-                component : Account
+                component : () => import("@/pages/Account.vue")
             }
         ] 
     }

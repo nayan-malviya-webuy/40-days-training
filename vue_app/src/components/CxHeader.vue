@@ -1,4 +1,5 @@
 <script setup>
+import AppIcon from '@/components/AppIcon.vue';
 import { useCmsStore } from '@/store/cms';
 import { useComponentController } from '@/store/componentController'
 import { ref } from 'vue';
@@ -53,14 +54,14 @@ const handleSearch = () => {
                 <!-- Menu -->
                 <button class="flex w-14 flex-col items-center justify-center gap-1 cursor-pointer"
                     @click="controller.toggleSidebar()">
-                    <i class="fa-solid fa-bars-staggered text-[27px]"></i>
+                    <AppIcon name="bars-staggered" class="text-[34px]" />
                     <span class="text-base font-semibold hidden md:inline">Menu</span>
                 </button>
 
                 <!-- Logo -->
-                <a href="/" class="flex shrink-0 items-center">
+                <RouterLink to="/" class="flex shrink-0 items-center">
                     <img src="../assets/images/logo.png" alt="CeX" class="h-[45px] md:h-[52px] w-auto object-contain" />
-                </a>
+                </RouterLink>
 
             </div>
 
@@ -72,7 +73,7 @@ const handleSearch = () => {
 
                 <button type="submit"
                     class="flex h-full w-[60px] shrink-0 items-center justify-center text-heading transition hover:text-primary">
-                    <i class="fa-solid fa-magnifying-glass text-xl"></i>
+                    <AppIcon name="search" class="text-xl" />
                 </button>
             </form>
 
@@ -82,13 +83,13 @@ const handleSearch = () => {
                 <!-- Account -->
                 <button class="flex flex-col items-center justify-center gap-1 cursor-pointer"
                     @click="controller.openModal()">
-                    <i class="fa-regular fa-user text-[25px]"></i>
+                    <AppIcon name="user" class="text-[30px]" />
                     <span class="text-base font-semibold hidden md:inline">Account</span>
                 </button>
 
                 <!-- Basket -->
                 <RouterLink to="/" class="flex flex-col items-center justify-center gap-1 no-underline">
-                    <i class="fa-solid fa-basket-shopping text-[25px]"></i>
+                    <AppIcon name="basket" class="text-[30px]" />
                     <span class="text-base font-semibold hidden md:inline">Basket</span>
                 </RouterLink>
 
@@ -109,7 +110,7 @@ const handleSearch = () => {
 
                 <button type="submit"
                     class="flex h-full w-[60px] shrink-0 items-center justify-center text-heading transition hover:text-primary">
-                    <i class="fa-solid fa-magnifying-glass text-xl"></i>
+                    <AppIcon name="search" class="text-xl" />
                 </button>
             </form>
 

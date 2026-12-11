@@ -1,6 +1,7 @@
 
 <script setup>
 import { productsApi } from '@/api/productApi'
+import AppIcon from '@/components/AppIcon.vue'
 import CxBreadcrumb from '@/components/CxBreadcrumb.vue'
 import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
@@ -229,10 +230,10 @@ const productSpecs = computed(() => {
                                 class="border rounded-full px-5 py-2
                                     flex items-center gap-2"
                             >
-                                <i :class="isFavourite
-                                    ? 'fa-solid fa-heart text-red-500'
-                                    : 'fa-regular fa-heart'">
-                                </i>
+                                <AppIcon
+                                    :name="isFavourite ? 'heart-solid' : 'heart'"
+                                    :class="isFavourite ? 'text-red-500' : ''"
+                                />
 
                                 Favourite
                             </button>
@@ -246,19 +247,19 @@ const productSpecs = computed(() => {
                     <div class="grid grid-cols-2 gap-4 border-y py-6">
 
                         <div class="flex items-center gap-3">
-                            <i class="fa-solid fa-check text-xl"></i>
+                            <AppIcon name="check" class="text-xl" />
 
                             <span>{{ product.availabilityStatus }}</span>
                         </div>
 
                         <div class="flex items-center gap-3">
-                            <i class="fa-solid fa-truck text-xl"></i>
+                            <AppIcon name="truck" class="text-xl" />
 
                             <span>{{ product.shippingInformation }}</span>
                         </div>
 
                         <div class="flex items-center gap-3 col-span-2">
-                            <i class="fa-solid fa-shield-halved text-xl"></i>
+                            <AppIcon name="shield-halved" class="text-xl" />
 
                             <span>{{ product.warrantyInformation }}</span>
                         </div>
@@ -297,7 +298,7 @@ const productSpecs = computed(() => {
                                 hover:opacity-90"
                             @click="console.log('Add to basket:', product.id, quantity)"
                         >
-                            <i class="fa-solid fa-basket-shopping mr-2"></i>
+                            <AppIcon name="basket" class="mr-2" />
                             Add to basket
                         </button>
 

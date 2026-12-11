@@ -12,7 +12,7 @@ const homeBanners = [
 
 <template>
   <section class="cx-container flex flex-col-reverse gap-8 md:h-[250px] md:flex-row">
-    <BannerCarousel :banners="homeBanners" />
+    <BannerCarousel :banners="homeBanners" :is-lcp="true" />
     <SellBanner />
   </section>
 </template>

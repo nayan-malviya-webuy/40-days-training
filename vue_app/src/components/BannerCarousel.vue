@@ -7,7 +7,8 @@ const props = defineProps({
   frameImage: { type: String, default: undefined }, 
   autoplay: { type: Boolean, default: true },
   interval: { type: Number, default: 3000 },
-  classes : {type: String, default: ''}
+  classes : {type: String, default: ''},
+  isLcp : {type: Boolean, default: false}
 })
 
 const track = ref(null)
@@ -110,6 +111,9 @@ onBeforeUnmount(() => {
           <img
             :src="b.src"
             :alt="b.alt ?? ''"
+            :fetchpriority="props.isLcp && i === 0 ? 'high' : undefined"
+            :loading="props.isLcp && i === 0 ? 'eager' : 'lazy'"
+            :decoding="props.isLcp && i === 0 ? 'sync' : 'async'"
             class="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-115"
           />
         </component>
