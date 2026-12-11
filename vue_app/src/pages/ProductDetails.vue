@@ -41,7 +41,7 @@ async function fetchProduct() {
 
 
 
-        const data = await productsApi.byId(productId , false)
+        const data = await productsApi.byId(productId)
         // sProducts.value = productForCarousel(data)
         // const response = await fetch(
         //     `https://dummyjson.com/products/${productId}`
