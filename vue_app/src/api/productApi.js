@@ -5,7 +5,7 @@ export const productsApi = {
         http.get('/products', { params, signal }).then((r) => r.data.products),
 
     search: (q, params = {}, signal) =>
-        http.get('/products/search', { params: { q, ...params }, signal }).then((r) => r.data.products),
+        http.get('/products/search', { params: { q, ...params }, signal}).then((r) => r.data.products),
 
     byCategory: (slug, params = {}, signal) =>
         http.get(`/products/category/${slug}`, { params, signal }).then((r) => r.data.products),

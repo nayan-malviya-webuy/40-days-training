@@ -3,6 +3,7 @@ import { productsApi } from '@/api/productApi.js';
 import CXProductCard from './CXProductCard.vue';
 import { onMounted, ref } from 'vue';
 import { productForCarousel } from '@/mappers/products.js';
+import { useCarouselProducts } from '@/composables/useProduct.js';
 
 const { classes, title, endpoint } = defineProps({
     classes: String,
@@ -10,19 +11,22 @@ const { classes, title, endpoint } = defineProps({
     endpoint: String
 });
 
-const loading = ref(false);
-const products = ref([]);
+// const loading = ref(false);
+// const products = ref([]);
 
-onMounted(() => {
-    loading.value = true
-    productsApi.byEndpoint(endpoint, false).then((r) => {
-        products.value = productForCarousel(r)
-    }).catch((err) => {
-        console.error('Failed to load carousel products:', err)
-    }).finally(() => {
-        loading.value = false;
-    })
-})
+
+const {data:products, isLoading:loading} = useCarouselProducts(() => endpoint)
+
+// onMounted(() => {
+//     loading.value = true
+//     productsApi.byEndpoint(endpoint, false).then((r) => {
+//         products.value = productForCarousel(r)
+//     }).catch((err) => {
+//         console.error('Failed to load carousel products:', err)
+//     }).finally(() => {
+//         loading.value = false;
+//     })
+// })
 </script>
 
 <template>
