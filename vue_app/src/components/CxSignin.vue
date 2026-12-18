@@ -2,6 +2,7 @@
 import AppIcon from '@/components/AppIcon.vue'
 import { onBeforeUnmount, onMounted, reactive, ref } from 'vue'
 import { useComponentController } from '@/store/componentController'
+import router from '@/router'
 
 const controller = useComponentController()
 
@@ -28,6 +29,7 @@ async function handleSubmit() {
         // TODO: yaha API call (login)
         // await authStore.login(form)
         controller.closeModal()
+        router.push('/user/account?tab=profile')
     } catch (e) {
         error.value = 'Invalid email or password.'
     } finally {
