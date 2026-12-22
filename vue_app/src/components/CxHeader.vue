@@ -1,5 +1,6 @@
 <script setup>
 import AppIcon from '@/components/AppIcon.vue';
+import { useAuthStore } from '@/store/auth';
 import { useCmsStore } from '@/store/cms';
 import { useComponentController } from '@/store/componentController'
 import { ref } from 'vue';
@@ -12,6 +13,8 @@ const route = useRoute();
 const router = useRouter();
 
 const catPages = cms.getNameAndIdOfCats();
+
+const auth = useAuthStore()
 
 const stext = ref('');
 
@@ -82,7 +85,7 @@ const handleSearch = () => {
 
                 <!-- Account -->
                 <button class="flex flex-col items-center justify-center gap-1 cursor-pointer"
-                    @click="controller.openModal()">
+                    @click="auth.isLoggedIn ? router.push('/user/account?tab=address') : controller.openModal()">
                     <AppIcon name="user" class="text-[30px]" />
                     <span class="text-base font-semibold hidden md:inline">Account</span>
                 </button>

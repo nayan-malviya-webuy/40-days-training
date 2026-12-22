@@ -3,30 +3,41 @@
 <script setup>
 import AppIcon from '@/components/AppIcon.vue';
 import router from '@/router';
+import { useAuthStore } from '@/store/auth';
+import { computed, watch } from 'vue';
+import { useRoute } from 'vue-router';
 
-defineProps({
+const {activeTab} = defineProps({
     activeTab: {
         type: String,
         default: 'profile'
     }
 });
 
+const route = useRoute()
+
+const authStore = useAuthStore()
+const currentActiveTab = computed(() => route.query.tab || activeTab)
 
 
 async function changeTab(tab) {
 
     // console.log("something ")
     if (tab === 'logout') {
-        await router.replace('/')
+        authStore.logout()
 
-        window.location.reload()
+        await router.replace({
+            path: '/',
+            replace: true
+        })
+
         return
     }
 
     router.push({
+        path: '/user/account',
         query: {
-            
-            'tab': tab
+            tab
         }
     });
 }
@@ -35,7 +46,7 @@ const navigationGroups = [
     {
         type: 'quick',
         links: [
-            { label: 'Your Purchase', value: 'purchase', icon: 'cube'},
+            { label: 'Your Purchase', value: 'purchase', icon: 'cube' },
             { label: 'Your Sales', value: 'sales', icon: 'tag' },
             { label: 'Favourites', value: 'favourites', icon: 'heart' },
             { label: 'Recently Viewed', value: 'recentlyviewed', icon: 'clock-rotate-left' }
@@ -86,14 +97,12 @@ const navigationGroups = [
                 group.type === 'quick'
                     ? 'text-base font-black'
                     : 'text-sm font-semibold',
-                activeTab === link.value
+                currentActiveTab === link.value
                     ? 'bg-[#e20a03] text-white'
                     : 'bg-transparent text-black hover:bg-[#e20a03] hover:text-white'
             ]">
-                <span
-                    v-if="link.icon"
-                    class="shrink-0 rounded-[6px] bg-black text-white flex items-center justify-center py-1 px-3"
-                >
+                <span v-if="link.icon"
+                    class="shrink-0 rounded-[6px] bg-black text-white flex items-center justify-center py-1 px-3">
                     <AppIcon :name="link.icon" />
                 </span>
 
