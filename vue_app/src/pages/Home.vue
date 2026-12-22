@@ -8,9 +8,6 @@ const bannerSection = [
   { src: 'https://images.openai.com/static-rsc-4/TAaEaLDDd9Jxr2jI_a93MB-_CHkPpXDFn1YkLzuZZfcp9I__JXFEl0fy297ySWK7TdRL0LQSd8JN9WJm4Re6uQJfm8D_6fbnzHRt1nQgaJ1JSN9w_eJuD3MopOdUkTvqI9m-bRtMXrWO-_ue-zsH-5iz8meP7nVOhx9Wb2P_DLEE0pnv0aPN0ok1HmqUP4C1?purpose=fullsize' },
 ]
 
-
-
-
 </script>
 
 <template>
@@ -31,7 +28,7 @@ const bannerSection = [
     <CXCarouselSection classes="my-20 me-0" title="Hot Products" endpoint="products?limit=4&skip=10" />
 
     <!-- Gaming -->
-    <CXCarouselSection classes="my-20 me-0" title="Gaming" endpoint="products/search?q=head" />
+    <CXCarouselSection classes="my-20 me-0" title="Gamming" endpoint="products/search?q=head" />
 
     <!-- Phones -->
     <CXCarouselSection classes="my-20 me-0" title="Phones" endpoint="products/category/smartphones" />
