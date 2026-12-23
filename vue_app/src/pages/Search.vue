@@ -6,6 +6,7 @@ import CxBreadcrumb from '@/components/CxBreadcrumb.vue'
 import CXProductCard from '@/components/CXProductCard.vue'
 import { productsApi } from '@/api/productApi.js'
 import { productForCarousel } from '@/mappers/products' 
+import { useSearchProducts } from '@/composables/useProduct'
 
 const route = useRoute()
 
@@ -14,44 +15,47 @@ const sText = computed(() =>
     typeof route.query.stext === 'string' ? route.query.stext.trim() : ''
 )
 
-const loading = ref(false)
-const error = ref('')
-const sProducts = ref([])
+// const loading = ref(false)
+// const error = ref('')
+// const sProducts = ref([])
 
 const breadcrumbItems = [
     { label: 'Home', to: '/' },
     { label: 'Search' },
 ]
 
-let controller = null
 
-async function fetchSearchProducts(text) {
-    controller?.abort()                      
-    const ctrl = (controller = new AbortController())
+const {data:sProducts, isLoading:loading, error} = useSearchProducts(sText, {limit : 20});
 
-    if (!text) {
-        sProducts.value = []
-        error.value = ''
-        loading.value = false
-        return
-    }
+// let controller = null
 
-    try {
-        loading.value = true
-        error.value = ''
-        const data = await productsApi.search(text, { limit: 20 }, ctrl.signal)
-        sProducts.value = productForCarousel(data)
-    } catch (e) {
-        if (isCancel(e)) return
-        sProducts.value = []
-        error.value = 'Could not load products. Please try again.'
-    } finally {
-        if (ctrl === controller) loading.value = false
-    }
-}
+// async function fetchSearchProducts(text) {
+//     controller?.abort()                      
+//     const ctrl = (controller = new AbortController())
 
-watch(sText, fetchSearchProducts, { immediate: true })
-onBeforeUnmount(() => controller?.abort())
+//     if (!text) {
+//         sProducts.value = []
+//         error.value = ''
+//         loading.value = false
+//         return
+//     }
+
+//     try {
+//         loading.value = true
+//         error.value = ''
+//         const data = await productsApi.search(text, { limit: 20 }, ctrl.signal)
+//         sProducts.value = productForCarousel(data)
+//     } catch (e) {
+//         if (isCancel(e)) return
+//         sProducts.value = []
+//         error.value = 'Could not load products. Please try again.'
+//     } finally {
+//         if (ctrl === controller) loading.value = false
+//     }
+// }
+
+// watch(sText, fetchSearchProducts, { immediate: true })
+// onBeforeUnmount(() => controller?.abort())
 </script>
 
 <template>
@@ -71,7 +75,7 @@ onBeforeUnmount(() => controller?.abort())
             <h2 class="text-xl font-semibold">Type something to search</h2>
         </div>
 
-        <div v-else-if="sProducts.length === 0" class="py-10 text-center">
+        <div v-else-if="!sProducts?.length" class="py-10 text-center">
             <h2 class="text-xl font-semibold">No products found!</h2>
             <p class="mt-2 text-gray-500">Try searching with another keyword.</p>
         </div>
