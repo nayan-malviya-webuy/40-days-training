@@ -9,7 +9,7 @@ export default [
                 innerText: "Explore gaming products",
                 bannerImages: [
                     { src: "https://images.unsplash.com/photo-1593305841991-05c297ba4575?w=1600" },
-                    // { src: "https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?w=1600" }
+                    { src: "https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?w=1600" }
                 ],
                 frameImage: "https://images.unsplash.com/photo-1592840496694-26d035b52b48?w=800",
                 enable: true

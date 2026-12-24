@@ -3,6 +3,7 @@ import AppIcon from '@/components/AppIcon.vue'
 import { useProductDetails } from '@/composables/useProduct'
 import { computed, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
+import Error from './Error.vue'
 
 const route = useRoute()
 
@@ -78,6 +79,7 @@ const productSpecs = computed(() => {
             Please wait, product is loading...
         </div>
 
+        <Error v-else-if="!product" />
 
         <div v-else-if="error" class="py-20 text-center text-red-500">
             {{ error.message || 'Failed to load product' }}

@@ -48,8 +48,16 @@ const routes = [
           title: "My Account | CeX (WeBuy)",
         },
       },
+      {
+        path: "/:pathMatch(.*)*",
+        component: import('@/pages/Error.vue')
+      }
     ],
   },
+  {
+    path: "/:pathMatch(.*)*",
+    component: import('@/pages/Error.vue')
+  }
 ];
 
 const router = createRouter({
