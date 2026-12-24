@@ -1,31 +1,40 @@
-import { defineStore } from "pinia";
 
-const TOKEN_KEY = 'token'
+import { defineStore } from 'pinia'
+
+const ACCESS_TOKEN_KEY = 'access_token'
+const REFRESH_TOKEN_KEY = 'refresh_token'
 
 export const useAuthStore = defineStore('auth', {
-    state : () => ({
-        token: localStorage.getItem(TOKEN_KEY) || '',
-        user: null
+    state: () => ({
+        accessToken: localStorage.getItem(ACCESS_TOKEN_KEY) || '',
+        refreshToken: localStorage.getItem(REFRESH_TOKEN_KEY) || '',
+        user: null,
     }),
 
     getters: {
-        isLoggedIn: (state) => !!state.token
+        isLoggedIn: (state) => !!state.accessToken,
     },
 
-    actions:{
-        setToken(token){
-            this.token = token
-            localStorage.setItem(TOKEN_KEY, token)
+    actions: {
+        setTokens(accessToken, refreshToken ) {
+            this.accessToken = accessToken
+            this.refreshToken = refreshToken
+
+            localStorage.setItem(ACCESS_TOKEN_KEY, accessToken)
+            localStorage.setItem(REFRESH_TOKEN_KEY, refreshToken)
         },
 
-        setUser(user){
+        setUser(user) {
             this.user = user
         },
 
-        logout(){
-            this.token = ''
+        logout() {
+            this.accessToken = ''
+            this.refreshToken = ''
             this.user = null
-            localStorage.removeItem(TOKEN_KEY)
-        }
-    }
+
+            localStorage.removeItem(ACCESS_TOKEN_KEY)
+            localStorage.removeItem(REFRESH_TOKEN_KEY)
+        },
+    },
 })

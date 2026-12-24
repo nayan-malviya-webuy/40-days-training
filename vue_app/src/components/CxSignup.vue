@@ -1,7 +1,9 @@
 <script setup>
 import AppIcon from '@/components/AppIcon.vue'
-import { onBeforeUnmount, onMounted, reactive, ref } from 'vue'
+import { reactive, ref } from 'vue'
 import { useComponentController } from '@/store/componentController'
+import { patterns } from '@/utils/patterns'
+import { fakeAuthApi } from '@/api/fakeAuth'
 
 const controller = useComponentController()
 
@@ -17,7 +19,16 @@ const form = reactive({
     acceptTerms: false,
 })
 
-// apni list yaha badha sakte ho
+const ValidateName = (e) => {
+    e.target.value = e.target.value.replace(/[^a-zA-Z\s]/g, '')
+}
+
+const validate = (value, pattern) => {
+    return pattern.test(value)
+} 
+
+
+// country code dynamically lana hai....
 const countryCodes = [
     { label: 'IN +91', value: '+91' },
     { label: 'UK +44', value: '+44' },
@@ -28,6 +39,7 @@ const countryCodes = [
 const showPassword = ref(false)
 const loading = ref(false)
 const error = ref('')
+const isSignupSuccess = ref(false)
 
 async function handleSubmit() {
     error.value = ''
@@ -36,15 +48,23 @@ async function handleSubmit() {
         error.value = 'Please fill in all required fields.'
         return
     }
-    if (form.password.length < 8) {
-        error.value = 'Password must be at least 8 characters.'
+
+
+    if(!validate(form.email, patterns.email)){
+        error.value = 'Please fill a valid email'
         return
     }
-    // phone optional hai, par dena hai to dono (code + number) chahiye
+
+    if (!validate(form.password, patterns.password)) {
+        error.value = 'Password must be at least 8 characters including atlease one number, one capital and one special character.'
+        return
+    }
+
     if (form.phone && !form.countryCode) {
         error.value = 'Please select a country code.'
         return
     }
+
     if (!form.acceptTerms) {
         error.value = 'You must accept the Terms & Conditions to continue.'
         return
@@ -52,9 +72,21 @@ async function handleSubmit() {
 
     try {
         loading.value = true
-        // TODO: yaha API call (register)
-        // await authStore.register(form)
-        controller.closeModal()
+        fakeAuthApi.signup({ ...form })
+            .then(data => {
+                if(Number(data.status) === 200){
+                    isSignupSuccess.value = true
+                    setTimeout(() => {
+                        controller.switchModal('signin')
+                    }, 3000);
+                }else{
+                    console.log('backene se rsp aya')
+                    error.value = data.message
+                }
+            }).catch(err => {
+                error.value = err?.response?.data?.message || err?.response?.data?.status 
+                console.log(err)
+            })
     } catch (e) {
         error.value = 'Could not create account. Please try again.'
     } finally {
@@ -80,8 +112,14 @@ async function handleSubmit() {
             </button>
         </div>
 
+        <!-- Signup Successfull -->
+         <div v-if="isSignupSuccess" class="mt-3 bg-green-100 text-center rounded-xl py-2">
+            Signup Successfull.. you can login to access account
+         </div>
+
+
         <!-- Links -->
-        <div class="mt-6 space-y-3 text-base">
+        <div class="mt-3 text-base">
             <p class="flex flex-wrap items-center gap-x-3">
                 <span>Already have an account?</span>
                 <button type="button" class="font-bold underline cursor-pointer" @click="controller.switchModal('signin')">
@@ -97,7 +135,7 @@ async function handleSubmit() {
         </div>
 
         <!-- Form -->
-        <form class="mt-5" novalidate @submit.prevent="handleSubmit">
+        <form class="mt-3" novalidate @submit.prevent="handleSubmit">
 
             <div class="grid grid-cols-1 gap-x-5 gap-y-5 sm:grid-cols-2">
 
@@ -110,7 +148,8 @@ async function handleSubmit() {
                         type="text"
                         autocomplete="given-name"
                         placeholder="First name"
-                        class="h-[60px] w-full rounded-full bg-surface-secondary px-5 text-base outline-none placeholder:text-muted focus:ring-2 focus:ring-primary"
+                        class="h-[60px] w-full rounded-full bg-surface-secondary px-5 text-base outline-none placeholder:text-muted"
+                        @input="ValidateName"  
                     />
                 </div>
 
@@ -123,7 +162,8 @@ async function handleSubmit() {
                         type="text"
                         autocomplete="family-name"
                         placeholder="Last name"
-                        class="h-[60px] w-full rounded-full bg-surface-secondary px-5 text-base outline-none placeholder:text-muted focus:ring-2 focus:ring-primary"
+                        class="h-[60px] w-full rounded-full bg-surface-secondary px-5 text-base outline-none placeholder:text-muted"
+                        @input="ValidateName"
                     />
                 </div>
 
@@ -136,7 +176,7 @@ async function handleSubmit() {
                         type="email"
                         autocomplete="email"
                         placeholder="Email address"
-                        class="h-[60px] w-full rounded-full bg-surface-secondary px-5 text-base outline-none placeholder:text-muted focus:ring-2 focus:ring-primary"
+                        class="h-[60px] w-full rounded-full bg-surface-secondary px-5 text-base outline-none placeholder:text-muted"
                     />
                 </div>
 
@@ -150,7 +190,7 @@ async function handleSubmit() {
                             :type="showPassword ? 'text' : 'password'"
                             autocomplete="new-password"
                             placeholder="Password"
-                            class="h-[60px] w-full rounded-full bg-surface-secondary pl-5 pr-14 text-base outline-none placeholder:text-muted focus:ring-2 focus:ring-primary"
+                            class="h-[60px] w-full rounded-full bg-surface-secondary pl-5 pr-14 text-base outline-none placeholder:text-muted"
                         />
                         <button
                             type="button"
@@ -166,7 +206,7 @@ async function handleSubmit() {
                 <!-- Contact number -->
                 <div class="sm:col-span-1">
                     <label for="signup-phone" class="mb-2 block text-sm font-semibold">Contact number(optional)</label>
-                    <div class="flex h-[60px] items-center overflow-hidden rounded-full bg-surface-secondary focus-within:ring-2 focus-within:ring-primary">
+                    <div class="flex h-[60px] items-center overflow-hidden rounded-full bg-surface-secondary">
                         <div class="relative h-full shrink-0 border-r border-black/10">
                             <select
                                 v-model="form.countryCode"
@@ -195,17 +235,17 @@ async function handleSubmit() {
             <!-- Checkboxes -->
             <div class="mt-6 space-y-3 text-base">
                 <label class="flex cursor-pointer items-center gap-3">
-                    <input v-model="form.emailUpdates" type="checkbox" class="size-6 shrink-0 cursor-pointer rounded border-2 border-black/60 accent-primary" />
+                    <input v-model="form.emailUpdates" type="checkbox" class="size-5 shrink-0 cursor-pointer rounded border-2 border-black/60 accent-primary" />
                     <span>Keep me up to date via email.</span>
                 </label>
 
                 <label class="flex cursor-pointer items-center gap-3">
-                    <input v-model="form.smsUpdates" type="checkbox" class="size-6 shrink-0 cursor-pointer rounded border-2 border-black/60 accent-primary" />
+                    <input v-model="form.smsUpdates" type="checkbox" class="size-5 shrink-0 cursor-pointer rounded border-2 border-black/60 accent-primary" />
                     <span>Keep me up to date via SMS and Whatsapp.</span>
                 </label>
 
                 <label class="flex cursor-pointer items-start gap-3">
-                    <input v-model="form.acceptTerms" type="checkbox" class="mt-0.5 size-6 shrink-0 cursor-pointer rounded border-2 border-black/60 accent-primary" />
+                    <input v-model="form.acceptTerms" type="checkbox" class="mt-0.5 size-5 shrink-0 cursor-pointer rounded border-2 border-black/60 accent-primary" />
                     <span>
                         I confirm that I am 13 years of age or older and I accept the
                         <RouterLink to="/terms" class="underline" @click="controller.closeModal()">Terms &amp; Conditions</RouterLink>
@@ -222,9 +262,9 @@ async function handleSubmit() {
             <button
                 type="submit"
                 :disabled="loading"
-                class="mt-6 h-[58px] w-full rounded-full bg-primary text-lg font-bold text-white cursor-pointer transition disabled:cursor-not-allowed disabled:opacity-60"
+                class="mt-3 h-[58px] w-full rounded-full bg-primary text-lg font-bold text-white cursor-pointer transition disabled:cursor-not-allowed disabled:opacity-60"
             >
-                {{ loading ? 'Creating account...' : 'Create account' }}
+            Create Account
             </button>
         </form>
     </div>

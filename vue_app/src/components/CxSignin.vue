@@ -1,16 +1,20 @@
 <script setup>
 import AppIcon from '@/components/AppIcon.vue'
-import { onBeforeUnmount, onMounted, reactive, ref } from 'vue'
+import { reactive, ref } from 'vue'
 import { useComponentController } from '@/store/componentController'
 import router from '@/router'
+import { fakeAuthApi } from '@/api/fakeAuth'
+import { useAuthStore } from '@/store/auth'
 
 const controller = useComponentController()
 
 const form = reactive({ email: '', password: '' })
 const showPassword = ref(false)
-const captchaVerified = ref(true) // Turnstile integrate hone par isse token se set karna
 const loading = ref(false)
 const error = ref('')
+
+
+const auth = useAuthStore()
 
 async function handleSubmit() {
     error.value = ''
@@ -19,17 +23,26 @@ async function handleSubmit() {
         error.value = 'Please enter your email and password.'
         return
     }
-    if (!captchaVerified.value) {
-        error.value = 'Please complete the verification.'
-        return
-    }
 
     try {
         loading.value = true
-        // TODO: yaha API call (login)
-        // await authStore.login(form)
-        controller.closeModal()
-        router.push('/user/account?tab=profile')
+
+
+
+        fakeAuthApi.login({ email: form.email, password: form.password })
+            .then(data => {
+                if(Number(data.status) === 200){
+                    auth.setTokens(data.accessToken, data.refreshToken)
+                    controller.closeModal()
+                    router.push('/')
+                }else{
+                    error.value = data.message
+                }
+            }).catch(err => {
+                error.value = err?.response?.data?.message || err?.response?.data?.status 
+                console.log(err)
+            })
+
     } catch (e) {
         error.value = 'Invalid email or password.'
     } finally {
@@ -74,14 +87,14 @@ async function handleSubmit() {
             <label for="signin-email" class="mb-2 block text-sm font-semibold">Email address</label>
             <input id="signin-email" v-model.trim="form.email" type="email" autocomplete="email"
                 placeholder="Email address"
-                class="h-[60px] w-full rounded-full bg-surface-secondary px-5 text-base outline-none placeholder:text-muted focus:ring-2 focus:ring-primary" />
+                class="h-[60px] w-full rounded-full bg-surface-secondary px-5 text-base outline-none placeholder:text-muted " />
 
 
             <label for="signin-password" class="mb-2 mt-5 block text-sm font-semibold">Password</label>
             <div class="relative">
                 <input id="signin-password" v-model="form.password" :type="showPassword ? 'text' : 'password'"
                     autocomplete="current-password" placeholder="Password"
-                    class="h-[60px] w-full rounded-full bg-surface-secondary pl-5 pr-14 text-base outline-none placeholder:text-muted focus:ring-2 focus:ring-primary" />
+                    class="h-[60px] w-full rounded-full bg-surface-secondary pl-5 pr-14 text-base outline-none placeholder:text-muted" />
                 <button type="button" :aria-label="showPassword ? 'Hide password' : 'Show password'"
                     class="absolute right-4 top-1/2 grid size-9 -translate-y-1/2 place-items-center cursor-pointer"
                     @click="showPassword = !showPassword">
@@ -90,20 +103,10 @@ async function handleSubmit() {
             </div>
 
 
-            <RouterLink to="/forgot-password" class="mt-5 inline-block text-base font-bold underline"
+            <RouterLink class="mt-5 inline-block text-base font-bold underline"
                 @click="controller.closeModal()">
                 Forgot your password?
             </RouterLink>
-
-            <!-- <div class="mt-5 flex h-[80px] items-center justify-between rounded border border-black/10 bg-surface-secondary px-3">
-                <div class="flex items-center gap-3">
-                    <span class="grid size-9 place-items-center rounded-full bg-green-600 text-white">
-                        <AppIcon name="check" />
-                    </span>
-                    <span class="text-base">Success!</span>
-                </div>
-                <span class="text-xs font-bold tracking-widest text-gray-700">CLOUDFLARE</span>
-            </div> -->
 
             <p v-if="error" class="mt-4 text-sm font-semibold text-primary" role="alert">{{ error }}</p>
 

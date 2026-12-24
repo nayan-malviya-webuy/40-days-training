@@ -15,7 +15,7 @@ const controller = useComponentController()
         @wheel.stop>
 
         <div
-            class="w-full sm:w-[85%] md:w-[65%] lg:w-[42%] max-w-3xl max-h-[90vh] overflow-y-auto overscroll-contain rounded-3xl bg-white scrollbar-none">
+            class="w-full sm:w-[85%] md:w-[65%] lg:w-[42%] max-w-3xl max-h-[95vh] overflow-y-auto overscroll-contain rounded-3xl bg-white scrollbar-none">
 
             <CxSignin v-if="controller.activeAuthModal === 'signin'" />
             <CxSignup v-else-if="controller.activeAuthModal === 'signup'" />
